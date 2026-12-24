@@ -1,0 +1,28 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.9", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install nmap
+        run: sudo apt-get update && sudo apt-get install -y nmap libxml2-utils
+      - name: Allow the private test network
+        run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+      - name: Install
+        run: pip install .[dev]
+      - name: Run tests
+        env:
+          RESUMAP_NEED_LAB: "1"
+        run: python -m pytest -q
