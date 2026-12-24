@@ -204,6 +204,10 @@ def main(argv=None):
     except (NmapError, StateError) as err:
         print(f"resumap: {err}", file=sys.stderr)
         return 1
+    except BrokenPipeError:
+        # "resumap ... | head" closed the pipe. Stop quietly; the progress is saved.
+        os.dup2(os.open(os.devnull, os.O_WRONLY), sys.stdout.fileno())
+        return 141
     except OSError as err:
         print(f"resumap: {err}", file=sys.stderr)
         return 1
@@ -215,7 +219,7 @@ def _main(argv):
         print(HELP, end="")
         return 0
     if parsed.own.get("version"):
-        print(f"resumap {__version__}")
+        print(f"resumap {__version__}", flush=True)
         return subprocess.call([find_nmap(), "--version"])
     if parsed.own.get("status"):
         return _status()

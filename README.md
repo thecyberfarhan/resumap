@@ -117,7 +117,7 @@ Exit codes: `0` finished, `1` error, `2` bad options, `3` the target stopped ans
 pip install pytest && python3 -m pytest
 ```
 
-44 tests. Nine of them build a private network with a small target machine inside it, start real scans, and then press Ctrl+C, use `kill -9`, cut the link or drop the replies. Every scan must still end with all ports accounted for and no false `filtered`. These need Linux user namespaces and are skipped elsewhere. The XML is validated against nmap's own DTD.
+45 tests. Nine of them build a private network with a small target machine inside it, start real scans, and then press Ctrl+C, use `kill -9`, cut the link or drop the replies. Every scan must still end with all ports accounted for and no false `filtered`. These need Linux user namespaces and are skipped elsewhere. The XML is validated against nmap's own DTD.
 
 ## Responsible use
 

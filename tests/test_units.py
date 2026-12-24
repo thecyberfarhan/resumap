@@ -186,3 +186,11 @@ def test_missing_nmap_is_explained(tmp_path, monkeypatch, capsys):
     monkeypatch.setenv("PATH", str(tmp_path))
     assert cli.main(["127.0.0.1"]) == 1
     assert "nmap is not installed" in capsys.readouterr().err
+
+
+@needs_nmap
+def test_version_comes_first_and_a_closed_pipe_is_quiet(tmp_path):
+    done = subprocess.run(f"{sys.executable} -m resumap --version | head -1", shell=True, cwd=tmp_path,
+                          env={**os.environ, "PYTHONPATH": os.path.dirname(os.path.dirname(os.path.abspath(__file__)))},
+                          capture_output=True, text=True)
+    assert done.stdout.startswith("resumap ") and done.stderr == ""
