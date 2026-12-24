@@ -13,7 +13,7 @@ You start a full port scan, and at 80% the VPN drops. nmap can't continue a half
 | Kind | Original |
 | Status | Active |
 | Language | Python |
-| Requires | Python 3.9+, nmap, Linux or macOS |
+| Requires | Python 3.10+, nmap, Linux or macOS |
 | License | MIT |
 
 ## Why
@@ -38,7 +38,7 @@ There is also a quieter problem. When the connection drops, nmap does not stop. 
 ## Requirements
 
 - nmap on your PATH ([nmap.org/download](https://nmap.org/download))
-- Python 3.9 or newer, no other packages
+- Python 3.10 or newer, no other packages
 - Linux or macOS (tested on Linux only so far)
 
 ## Install

@@ -7,7 +7,7 @@ name = "resumap"
 version = "0.1.0"
 description = "nmap port scans that pick up where they stopped, with JSON output"
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "MIT" }
 authors = [{ name = "Farhan Hussain" }]
 keywords = ["nmap", "port-scanner", "resume", "json", "pentest", "recon"]
