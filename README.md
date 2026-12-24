@@ -14,6 +14,7 @@ You start a full port scan, and at 80% the VPN drops. nmap can't continue a half
 | Status | Active |
 | Language | Python |
 | Requires | Python 3.10+, nmap, Linux or macOS |
+| Skill area | Recon and enumeration |
 | License | MIT |
 
 ## Why
